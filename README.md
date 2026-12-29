@@ -69,3 +69,36 @@ uncovered, and the checker must detect it).
 Prepared with AI assistance (Muse, Meta): the search, computation
 and verification were run by the AI agent under Aleznox's direction.
 No human peer review is claimed.
+
+## Update 2026-12-29: bounds at k = 350, 450, 650
+
+New explicit residue certificates (`certificates-350-450-650.json`,
+found with the same annealing search `search_erdos687.c`, targets
+L = 9000/12200/18800, several seeds in parallel, each closed in
+under three minutes) give
+
+- Y(2357) ≥ 9010, i.e. **h(350) ≥ 9011**;
+- Y(3181) ≥ 12213, i.e. **h(450) ≥ 12214**;
+- Y(4831) ≥ 18814, i.e. **h(650) ≥ 18815**.
+
+Credit / prior work: the published constructive bounds around these
+indices are h(300) ≥ 8421 and h(750) ≥ 26601 (David Balsa,
+27 Dec 2026), h(500) ≥ 17394 (Nicolas Fernando Martini / rolottr,
+25 Dec 2026), h(1000) ≥ 41312 and h(1229) ≥ 53344 (27 Dec 2026
+improvements on Martini), and our own h(250) ≥ 6130, h(400) ≥ 11013,
+h(600) ≥ 17557 above (submission p3fwj6, VERIFIED 28 Dec 2026).
+By monotonicity those imply only h(350) ≥ 8421, h(450) ≥ 11013 and
+h(650) ≥ 17557; the new certificates exceed the implied bounds by
+590, 1201 and 1258 respectively. Re-check on 2026-12-29
+(erdosproblemaday.com submissions, web and GitHub search for
+h(350)/h(450)/h(650) and the values 9011/12214/18815) located no
+value at k = 350, 450 or 650. This is a limited search, not a
+priority proof. No optimality is claimed; each L is the exact
+covered prefix of its certificate (L+1 uncovered).
+
+Verification: `python3 verify687b.py` (standard library only,
+seconds, PASS with negative and positive controls). The claim rests
+only on the certificates, not on the search.
+
+AI assistance (Muse, Meta) declared: the search, computation and
+code were produced with AI assistance.
